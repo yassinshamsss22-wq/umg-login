@@ -34,7 +34,7 @@ if(!/^[a-f0-9-]{36}$/.test(state)){
       const p=new firebase.auth.GoogleAuthProvider();
       p.setCustomParameters({prompt:'select_account'});
       const r=await auth.signInWithPopup(p);
-      $('back').href='intent://auth?state='+state+'&token='+encodeURIComponent(r.credential.idToken)+'#Intent;scheme=umg;package=com.umg.minigames;end';
+      $('back').href='intent://auth?state='+state+'&token='+encodeURIComponent(r.credential.idToken)+'#Intent;scheme=umg;package=com.umgstudio.ultimateminigames;end';
       $('go').hidden=true; $('back').hidden=false;
       $('msg').textContent='تم ✅ دوس الزرار عشان ترجع.';
     }catch(e){ $('msg').textContent='حصل خطأ: '+(e.code||e.message); }
