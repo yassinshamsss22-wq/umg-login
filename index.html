@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Ultimate Mini Games - تسجيل الدخول</title>
+<style>
+body{font-family:sans-serif;background:#0b1030;color:#fff;text-align:center;padding:48px 20px}
+button,a{display:block;box-sizing:border-box;width:100%;max-width:320px;margin:20px auto;padding:16px;border:0;border-radius:12px;font-size:18px;background:#fff;color:#111;text-decoration:none}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<h2>Ultimate Mini Games</h2>
+<p id="msg">جاري التحميل…</p>
+<button id="go" hidden>تسجيل الدخول بجوجل</button>
+<a id="back" hidden>ارجع للعبة</a>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+const state=new URLSearchParams(location.search).get('state')||'';
+if(!/^[a-f0-9-]{36}$/.test(state)){
+  $('msg').textContent='افتح الصفحة دي من زرار جوجل جوه اللعبة.';
+}else{
+  firebase.initializeApp({apiKey:"AIzaSyCrvNHNYpOvu-tLAHnQfa6sF3X7bkrdZiA",authDomain:"ultimate-mini-games.firebaseapp.com",projectId:"ultimate-mini-games",appId:"1:495806933094:web:8a1261c0466d214717e5a7"});
+  const auth=firebase.auth();
+  auth.setPersistence(firebase.auth.Auth.Persistence.NONE);
+  $('msg').textContent='سجّل دخولك عشان تحفظ تقدمك.';
+  $('go').hidden=false;
+  $('go').onclick=async()=>{
+    try{
+      const p=new firebase.auth.GoogleAuthProvider();
+      p.setCustomParameters({prompt:'select_account'});
+      const r=await auth.signInWithPopup(p);
+      $('back').href='intent://auth?state='+state+'&token='+encodeURIComponent(r.credential.idToken)+'#Intent;scheme=umg;package=com.umg.minigames;end';
+      $('go').hidden=true; $('back').hidden=false;
+      $('msg').textContent='تم ✅ دوس الزرار عشان ترجع.';
+    }catch(e){ $('msg').textContent='حصل خطأ: '+(e.code||e.message); }
+  };
+}
+</script>
+</body>
+</html>
